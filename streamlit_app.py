@@ -26,7 +26,7 @@ with st.sidebar:
     key = model = ""
     if provider == "gemini":
         key = secret or st.text_input("Gemini API key", type="password", help="Kept only in this session")
-        model = st.text_input("Model", "gemini-flash-latest")
+        model = st.text_input("Model", "gemini-2.5-flash")
         if not key: st.info("Add a Gemini API key to generate live content.")
 
 tab1, tab2 = st.tabs(["1 · New event", "2 · Packages, approval & schedule"])
