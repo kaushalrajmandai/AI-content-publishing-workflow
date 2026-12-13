@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>1 · Submit an event</h2>
+<form method="post" action="/generate">
+<div class="grid" style="margin-bottom:10px">
+<div><label>Load a sample</label><select id="sample" onchange="fill(this.value)"><option value="">— choose —</option>{% for s in samples %}<option value="{{loop.index0}}">{{s.id}} · {{s.name}}</option>{% endfor %}</select></div>
+<div><label>LLM provider</label><select name="provider">{% for p in ['template','recorded','anthropic','openai'] %}<option {{'selected' if p==provider}}>{{p}}</option>{% endfor %}</select></div>
+<div><label>Event ID (optional)</label><input name="id" id="f_id"></div><div><label>Club</label><input name="club" id="f_club"></div>
+<div><label>Event name *</label><input name="name" id="f_name"></div><div><label>Date *</label><input type="date" name="date" id="f_date"></div>
+<div><label>Time</label><input name="time" id="f_time"></div><div><label>Venue</label><input name="venue" id="f_venue"></div>
+<div><label>Audience *</label><input name="audience" id="f_audience"></div><div><label>Platform *</label><select name="platform" id="f_platform">{% for p in platforms %}<option>{{p}}</option>{% endfor %}</select></div>
+<div><label>Tone</label><select name="tone" id="f_tone">{% for t in ['friendly','enthusiastic','energetic','formal','professional'] %}<option>{{t}}</option>{% endfor %}</select></div><div><label>Registration link</label><input name="registration_link" id="f_registration_link"></div>
+</div>
+<label>Objective *</label><textarea name="objective" id="f_objective"></textarea>
+<label style="margin-top:8px">Extra details (facts the AI may use)</label><textarea name="details" id="f_details"></textarea>
+<p><button>Generate content package</button></p></form></div>
+<div class="card"><h2>2 · Packages</h2>
+<table><tr><th>ID</th><th>Event</th><th>Date</th><th>Platform</th><th>Validation</th><th>Status</th></tr>
+{% for p in packages %}<tr><td><a href="/package/{{p.id}}">{{p.id}}</a></td><td>{{p.event.name}}</td><td>{{p.event.date}}</td><td>{{p.event.platform}}</td><td>{{p.validation.score}}%</td><td><span class="pill {{p.status}}">{{p.status.replace('_',' ')}}</span></td></tr>
+{% else %}<tr><td colspan="6" class="mut">No packages yet. Load a sample above and generate.</td></tr>{% endfor %}</table>
+<form method="post" action="/publish" style="margin-top:12px"><button class="alt">Run publisher now (publish all due slots)</button></form></div>
+<script>const S={{samples|tojson}};function fill(i){if(i==='')return;const s=S[i];for(const k of ['id','club','name','date','time','venue','audience','platform','tone','registration_link','objective','details']){const e=document.getElementById('f_'+k);if(e)e.value=s[k]||''}}</script>
+{% endblock %}

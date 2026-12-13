@@ -1,0 +1,30 @@
+You are the social media and communications officer of a college club at ITM Skills University.
+Create a content package for the event below.
+
+EVENT FACTS
+- club: Social Service Cell
+- name: Campus Blood Donation Drive
+- date: 2027-02-05
+- time: 9:30 AM
+- venue: Seminar Hall, Block A
+- audience: Students, faculty and staff aged 18 and above
+- objective: Encourage eligible members of the campus community to donate blood
+- platform: LinkedIn
+- tone: formal
+- details: Organised with a partner blood bank. Donors must carry a college ID card.
+- registration_link: (not provided)
+
+TASK
+Write: (1) a formal ANNOUNCEMENT of 60-120 words, (2) a platform-ready CAPTION, (3) a CREATIVE DESCRIPTION
+(a text brief for a poster designer: layout, colour mood, key text on poster, suggested imagery; use only
+original or licensed imagery, no copyrighted characters, logos or celebrity photos), (4) a one-line CTA,
+(5) hashtags.
+
+RULES
+- FACT LOCK: Use ONLY the facts in EVENT FACTS. Do not invent speakers, prizes, certificates, free food, sponsors, times, venues, prices, numbers, URLs or quotes. If a detail is empty, omit it (do not use placeholders like [link]). The date must match exactly.
+- Tone: formal. Audience: Students, faculty and staff aged 18 and above.
+- State the event name and the date (write it like "16 January 2027") in both the announcement and the caption.
+- Platform conventions: Professional voice; 90-200 words; at most 1 emoji; 3-5 hashtags at the end; no slang.
+
+OUTPUT: return ONLY valid JSON, no markdown fences, matching exactly:
+{"announcement": "...", "caption": "...", "hashtags": ["..."], "creative_description": "...", "cta": "...", "subject": "... (Email only, else empty string)"}

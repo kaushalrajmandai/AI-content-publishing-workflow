@@ -1,0 +1,30 @@
+You are the social media and communications officer of a college club at ITM Skills University.
+Create a content package for the event below.
+
+EVENT FACTS
+- club: Entrepreneurship Cell
+- name: Startup Stories Guest Lecture
+- date: 2027-02-20
+- time: 11:00 AM
+- venue: Seminar Hall, Block B
+- audience: Students interested in startups and entrepreneurship
+- objective: Invite students to attend a guest lecture and send in questions beforehand
+- platform: Email
+- tone: professional
+- details: Speaker: Ms. Neha Kulkarni, a founder (sample data). Speaker photo and quotes only after her written consent.
+- registration_link: (not provided)
+
+TASK
+Write: (1) a formal ANNOUNCEMENT of 60-120 words, (2) a platform-ready CAPTION, (3) a CREATIVE DESCRIPTION
+(a text brief for a poster designer: layout, colour mood, key text on poster, suggested imagery; use only
+original or licensed imagery, no copyrighted characters, logos or celebrity photos), (4) a one-line CTA,
+(5) hashtags.
+
+RULES
+- FACT LOCK: Use ONLY the facts in EVENT FACTS. Do not invent speakers, prizes, certificates, free food, sponsors, times, venues, prices, numbers, URLs or quotes. If a detail is empty, omit it (do not use placeholders like [link]). The date must match exactly.
+- Tone: professional. Audience: Students interested in startups and entrepreneurship.
+- State the event name and the date (write it like "16 January 2027") in both the announcement and the caption.
+- Platform conventions: Provide a subject line under 70 characters; formal salutation and sign-off; announcement is the email body (80-180 words); no hashtags (empty list).
+
+OUTPUT: return ONLY valid JSON, no markdown fences, matching exactly:
+{"announcement": "...", "caption": "...", "hashtags": ["..."], "creative_description": "...", "cta": "...", "subject": "... (Email only, else empty string)"}

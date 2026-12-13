@@ -1,0 +1,72 @@
+[
+  {
+    "id": "E1",
+    "club": "Future Tech Club",
+    "name": "Git & GitHub Bootcamp",
+    "date": "2027-01-16",
+    "time": "10:00 AM",
+    "venue": "Lab 3, School of Future Tech",
+    "audience": "First-year B.Tech CSE students",
+    "objective": "Get students to register for a hands-on workshop on version control",
+    "platform": "Instagram",
+    "tone": "enthusiastic",
+    "details": "Beginner friendly. Bring your own laptop. Limited to 60 seats.",
+    "registration_link": ""
+  },
+  {
+    "id": "E2",
+    "club": "Cultural Committee",
+    "name": "Rangmanch Talent Auditions",
+    "date": "2027-01-23",
+    "time": "2:00 PM",
+    "venue": "Main Auditorium",
+    "audience": "All ITM Skills University students",
+    "objective": "Invite students to audition for the annual cultural fest performances",
+    "platform": "WhatsApp",
+    "tone": "friendly",
+    "details": "Singing, dance and stand-up categories. Each act can be up to 5 minutes.",
+    "registration_link": ""
+  },
+  {
+    "id": "E3",
+    "club": "Social Service Cell",
+    "name": "Campus Blood Donation Drive",
+    "date": "2027-02-05",
+    "time": "9:30 AM",
+    "venue": "Seminar Hall, Block A",
+    "audience": "Students, faculty and staff aged 18 and above",
+    "objective": "Encourage eligible members of the campus community to donate blood",
+    "platform": "LinkedIn",
+    "tone": "formal",
+    "details": "Organised with a partner blood bank. Donors must carry a college ID card.",
+    "registration_link": ""
+  },
+  {
+    "id": "E4",
+    "club": "Coding Club",
+    "name": "CodeSprint Hackathon",
+    "date": "2027-02-13",
+    "time": "9:00 AM",
+    "venue": "Innovation Lab",
+    "audience": "Students from all years and branches",
+    "objective": "Announce that the hackathon has been rescheduled from 6 February to 13 February and keep registrations open",
+    "platform": "X",
+    "tone": "energetic",
+    "details": "Rescheduled event. Teams of 3 to 4. Earlier registrations remain valid.",
+    "registration_link": ""
+  },
+  {
+    "id": "E5",
+    "club": "Entrepreneurship Cell",
+    "name": "Startup Stories Guest Lecture",
+    "date": "2027-02-20",
+    "time": "11:00 AM",
+    "venue": "Seminar Hall, Block B",
+    "audience": "Students interested in startups and entrepreneurship",
+    "objective": "Invite students to attend a guest lecture and send in questions beforehand",
+    "platform": "Email",
+    "tone": "professional",
+    "details": "Speaker: Ms. Neha Kulkarni, a founder (sample data). Speaker photo and quotes only after her written consent.",
+    "registration_link": ""
+  }
+]

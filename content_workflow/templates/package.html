@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+{% if not pk %}<p>Not found.</p>{% else %}
+<h1>{{pk.event.name}} <span class="pill {{pk.status}}">{{pk.status.replace('_',' ')}}</span></h1>
+<p class="mut">{{pk.event.club}} · {{pk.event.date}} {{pk.event.time}} · {{pk.event.venue}} · {{pk.event.platform}} · tone: {{pk.event.tone}} · audience: {{pk.event.audience}}</p>
+{% if pk.final %}
+<div class="card"><h2>Final content (after generate → refine → format)</h2>
+{% if pk.final.subject %}<b>Subject:</b> {{pk.final.subject}}{% endif %}
+<h3>Announcement</h3><pre>{{pk.final.announcement}}</pre><h3>Caption</h3><pre>{{pk.final.caption}}</pre>
+<p><b>Hashtags:</b> {{pk.final.hashtags|join(' ')}}</p><h3>Creative description</h3><pre>{{pk.final.creative_description}}</pre><p><b>CTA:</b> {{pk.final.cta}}</p></div>{% endif %}
+<div class="card"><h2>Output validation — {{pk.validation.score}}%</h2><table>{% for ch in pk.validation.checks %}<tr><td class="{{'ok' if ch.passed else 'no'}}">{{'PASS' if ch.passed else 'FAIL'}}</td><td>{{ch.name}}</td><td class="mut">{{ch.detail}}</td></tr>{% endfor %}</table>
+{% if pk.validation.issues and not pk.validation.checks %}<ul>{% for i in pk.validation.issues %}<li>{{i}}</li>{% endfor %}</ul>{% endif %}</div>
+{% if pk.stages %}<div class="card"><h2>Stage comparison</h2><div class="cols">{% for k,s in pk.stages.items() %}<div class="card"><b>{{k|upper}}</b> <span class="mut">score {{s.validation.score}}%</span><pre>{{s.output.caption}}</pre>{% if s.validation.issues %}<span class="no">Issues:</span><ul>{% for i in s.validation.issues %}<li class="mut">{{i}}</li>{% endfor %}</ul>{% else %}<span class="ok">No issues</span>{% endif %}</div>{% endfor %}</div></div>{% endif %}
+{% if pk.status=='pending_approval' %}<div class="card"><h2>Approval (human-in-the-loop)</h2>
+<form method="post" action="/package/{{pk.id}}/review"><label>Reviewer name</label><input name="reviewer" required style="max-width:320px">
+<p>{% for k,v in checklist.items() %}<label style="font-weight:400;color:var(--ink)"><input type="checkbox" name="{{k}}" style="width:auto"> {{v}}</label>{% endfor %}</p>
+<label>Comment</label><input name="comment"><p><button name="decision" value="approve">Approve</button> <button class="alt" name="decision" value="reject">Reject</button></p></form></div>{% endif %}
+{% if pk.status=='approved' %}<form method="post" action="/package/{{pk.id}}/schedule"><button>Create publishing schedule</button></form>{% endif %}
+{% if approvals %}<div class="card"><h2>Approval records</h2><table><tr><th>When</th><th>Reviewer</th><th>Decision</th><th>Checklist</th><th>Comment</th></tr>{% for a in approvals %}<tr><td>{{a.ts}}</td><td>{{a.reviewer}}</td><td>{{a.decision}}</td><td class="mut">{{a.checklist}}</td><td>{{a.comment}}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if sched %}<div class="card"><h2>Publication schedule</h2><table><tr><th>Slot</th><th>Platform</th><th>Publish at (IST)</th><th>Status</th></tr>{% for s in sched %}<tr><td>{{s.slot}}</td><td>{{s.platform}}</td><td>{{s.publish_at}}</td><td><span class="pill {{s.status}}">{{s.status}}</span></td></tr>{% endfor %}</table></div>{% endif %}
+<div class="card"><h2>Audit log</h2><table>{% for a in audit %}<tr><td class="mut">{{a.ts}}</td><td>{{a.action}}</td><td class="mut">{{a.detail}}</td></tr>{% endfor %}</table></div>
+{% endif %}{% endblock %}

@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+runs/*.db
+runs/outbox/
+runs/server.log
+.streamlit/secrets.toml
+docs/video/raw/
+docs/rp-*.png

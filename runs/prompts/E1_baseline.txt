@@ -1,0 +1,6 @@
+Write a social media post for this college club event.
+Event: Git & GitHub Bootcamp
+Date: 2027-01-16
+For: First-year B.Tech CSE students
+Goal: Get students to register for a hands-on workshop on version control
+Platform: Instagram

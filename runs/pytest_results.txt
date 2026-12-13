@@ -1,0 +1,8 @@
+tests/test_workflow.py::test_tc1_happy_path PASSED
+tests/test_workflow.py::test_tc2_name_and_date_verification PASSED
+tests/test_workflow.py::test_tc3_hallucination_detection PASSED
+tests/test_workflow.py::test_tc4_missing_input_blocks_generation PASSED
+tests/test_workflow.py::test_tc5_platform_and_tone_rules PASSED
+tests/test_workflow.py::test_refine_loop_repairs_bad_draft PASSED
+tests/test_workflow.py::test_approval_gate_and_schedule PASSED
+tests/test_workflow.py::test_rejection_stops_pipeline PASSED

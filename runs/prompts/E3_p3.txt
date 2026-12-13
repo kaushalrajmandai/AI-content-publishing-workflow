@@ -1,0 +1,38 @@
+You are a platform formatting specialist.
+
+Adapt the approved-content draft below for LinkedIn. Keep every fact unchanged.
+
+EVENT FACTS
+- club: Social Service Cell
+- name: Campus Blood Donation Drive
+- date: 2027-02-05
+- time: 9:30 AM
+- venue: Seminar Hall, Block A
+- audience: Students, faculty and staff aged 18 and above
+- objective: Encourage eligible members of the campus community to donate blood
+- platform: LinkedIn
+- tone: formal
+- details: Organised with a partner blood bank. Donors must carry a college ID card.
+- registration_link: (not provided)
+
+REFINED CONTENT (JSON)
+{
+  "announcement": "The Social Service Cell invites eligible members of the campus community to the Campus Blood Donation Drive on 5 February 2027 at 9:30 AM in the Seminar Hall, Block A. The drive is open to students, faculty and staff aged 18 and above and is organised with a partner blood bank. Donors must carry a college ID card.",
+  "caption": "The Social Service Cell invites eligible members of the campus community to the Campus Blood Donation Drive on 5 February 2027 at 9:30 AM in the Seminar Hall, Block A. Organised with a partner blood bank, the drive is open to students, faculty and staff aged 18 and above. Donors must carry a college ID card. Eligible members are encouraged to take part.",
+  "hashtags": [
+    "#CampusBloodDonation",
+    "#SocialService",
+    "#BloodDonation"
+  ],
+  "creative_description": "Layout: a clean, centred composition on a white or pale cream background. The title Campus Blood Donation Drive sits in a bold sans-serif in the upper third, with a single simple line-drawn drop motif beneath it and the event details arranged in a tidy column in the lower half. Colour mood: calm and professional, using deep red as a restrained accent against neutral grey text. Key text on poster: Campus Blood Donation Drive; 5 February 2027; 9:30 AM; Seminar Hall, Block A; Open to students, faculty and staff aged 18 and above; Carry your college ID card; Organised by the Social Service Cell with a partner blood bank. Suggested imagery: an original vector illustration of a blood drop. Use only original or licensed imagery; no logos, celebrity photos or copyrighted characters.",
+  "cta": "Join the Campus Blood Donation Drive on 5 February 2027 at 9:30 AM in the Seminar Hall, Block A, carrying your college ID card.",
+  "subject": ""
+}
+
+PLATFORM RULES for LinkedIn: Professional voice; 90-200 words; at most 1 emoji; 3-5 hashtags at the end; no slang.
+
+Rewrite "caption" (and "announcement"/"subject" where the rules need it) to follow the rules exactly.
+FACT LOCK: Use ONLY the facts in EVENT FACTS. Do not invent speakers, prizes, certificates, free food, sponsors, times, venues, prices, numbers, URLs or quotes. If a detail is empty, omit it (do not use placeholders like [link]). The date must match exactly.
+
+OUTPUT: return ONLY valid JSON, no markdown fences, in this exact shape:
+{"announcement": "...", "caption": "...", "hashtags": ["..."], "creative_description": "...", "cta": "...", "subject": "... (Email only, else empty string)"}

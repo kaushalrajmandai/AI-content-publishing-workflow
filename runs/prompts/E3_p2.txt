@@ -1,0 +1,41 @@
+You are an editor reviewing a club content package before it goes to a faculty approver.
+
+EVENT FACTS
+- club: Social Service Cell
+- name: Campus Blood Donation Drive
+- date: 2027-02-05
+- time: 9:30 AM
+- venue: Seminar Hall, Block A
+- audience: Students, faculty and staff aged 18 and above
+- objective: Encourage eligible members of the campus community to donate blood
+- platform: LinkedIn
+- tone: formal
+- details: Organised with a partner blood bank. Donors must carry a college ID card.
+- registration_link: (not provided)
+
+CURRENT DRAFT (JSON)
+{
+  "announcement": "The Social Service Cell of ITM Skills University invites eligible members of the campus community to the Campus Blood Donation Drive, to be held on 5 February 2027 at 9:30 AM in the Seminar Hall, Block A. The drive is open to students, faculty and staff aged 18 and above and is organised with a partner blood bank. Donors must carry a college ID card. We encourage all eligible members to take part in this initiative and contribute to a meaningful community cause.",
+  "caption": "The Social Service Cell invites eligible members of the ITM Skills University community to the Campus Blood Donation Drive on 5 February 2027. The drive begins at 9:30 AM in the Seminar Hall, Block A, and is organised with a partner blood bank. Open to students, faculty and staff aged 18 and above, the drive gives members an opportunity to support those in need through a simple, voluntary act. Donors are requested to carry a college ID card. We look forward to your participation and to building a stronger, more caring campus community together.",
+  "hashtags": [
+    "#CampusBloodDonation",
+    "#SocialService",
+    "#ITMSkillsUniversity",
+    "#BloodDonation"
+  ],
+  "creative_description": "Layout: a clean, centred composition on a white or pale cream background. The title Campus Blood Donation Drive sits in a bold sans-serif in the upper third, with a single simple line-drawn drop motif beneath it and the event details arranged in a tidy column in the lower half. Colour mood: calm and professional, using deep red as a restrained accent against neutral grey text. Key text on poster: Campus Blood Donation Drive; 5 February 2027; 9:30 AM; Seminar Hall, Block A; Open to students, faculty and staff aged 18 and above; Carry your college ID card; Organised by the Social Service Cell with a partner blood bank. Suggested imagery: an original vector illustration of a blood drop, or an original or licensed photograph of a campus hall. Use only original or licensed imagery; no logos, celebrity photos or copyrighted characters.",
+  "cta": "Be part of the Campus Blood Donation Drive on 5 February 2027 at 9:30 AM in the Seminar Hall, Block A.",
+  "subject": ""
+}
+
+AUTOMATED VALIDATOR FINDINGS
+- Clear call to action: no actionable call to action
+
+TASK
+Fix every finding. Also check: names and date match EVENT FACTS exactly, tone is "formal", the CTA is clear,
+no invented details (see FACT LOCK), no copyrighted material, and the text is concise.
+FACT LOCK: Use ONLY the facts in EVENT FACTS. Do not invent speakers, prizes, certificates, free food, sponsors, times, venues, prices, numbers, URLs or quotes. If a detail is empty, omit it (do not use placeholders like [link]). The date must match exactly.
+If there are no findings, still tighten wording and remove filler, but change no facts.
+
+OUTPUT: return ONLY the corrected package as valid JSON in this exact shape (no markdown fences):
+{"announcement": "...", "caption": "...", "hashtags": ["..."], "creative_description": "...", "cta": "...", "subject": "... (Email only, else empty string)"}

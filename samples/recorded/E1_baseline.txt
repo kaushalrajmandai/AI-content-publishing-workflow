@@ -1,0 +1,9 @@
+Ever broken a project by accidentally overwriting someone's code? Git & GitHub Bootcamp is here to fix that.
+
+Join us on 16 January 2027 for a hands-on workshop on version control, built for first-year B.Tech CSE students. You will learn how to track changes, undo mistakes, branch safely, and collaborate on GitHub without fear of losing work.
+
+No prior experience needed. Just bring your laptop and curiosity.
+
+Seats are limited. Register now through the link in our bio.
+
+#GitAndGitHub #VersionControl #BTechCSE #FirstYear #CodingBootcamp #ITMSkillsUniversity #LearnToCode
